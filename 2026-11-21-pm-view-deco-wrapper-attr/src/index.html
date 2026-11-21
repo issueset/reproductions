@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prosemirror-view 1.43.0: an attribute change on a node decoration wrapper redraws the node</title>
+</head>
+<body>
+  <h1>prosemirror-view 1.43.0: an attribute change on a node decoration wrapper redraws the node</h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-11-21-pm-view-deco-wrapper-attr">Source code</a></p>
+  <p>Each top-level node has a node decoration with <code>nodeName: 'pm-chunk-*'</code>.
+  <code>pm-chunk-*</code> is a custom element. After it connects, it sets a <code>data-ready</code> attribute on itself in a microtask.</p>
+  <ul>
+    <li>1.42.9: the view ignores attribute changes on the wrapper. Each wrapper is created once (3 in total).</li>
+    <li>1.43.0: the view marks the node as damaged and redraws it. The redraw creates a new wrapper, which sets the attribute again.
+    This is an endless loop of microtasks that blocks the page. This demo stops the custom element after 200 wrappers, so the page stays usable.</li>
+  </ul>
+  <p>The button sets an attribute on the first wrapper from outside. In 1.43.0 the view replaces that wrapper element.</p>
+  <div class="columns">
+    <section><h2>1.42.9</h2><div class="editor" id="old"></div><button data-id="old">Set an attribute on the first wrapper</button><pre class="log" id="old-log"></pre></section>
+    <section><h2>1.43.0</h2><div class="editor" id="new"></div><button data-id="new">Set an attribute on the first wrapper</button><pre class="log" id="new-log"></pre></section>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
