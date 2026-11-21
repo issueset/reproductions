@@ -1,0 +1,11 @@
+[package]
+name = "specta-swift-camel-case"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+specta = { version = "=2.0.0-rc.28", features = ["derive"] }
+specta-serde = "=0.0.15"
+specta-swift = "=0.0.6"
