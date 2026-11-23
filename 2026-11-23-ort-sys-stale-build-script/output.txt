@@ -1,0 +1,11 @@
+### 1. First build
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.84s
+### 2. Empty ORT_CACHE_DIR
+### 3. Remove the ort-sys lib unit, keep the build script run unit
+removed target/debug/build/ort-sys/3ffd855cf3aaf6eb
+### 4. Second build
+   Compiling ort-sys v2.0.0-rc.15
+error: could not find native static library `onnxruntime`, perhaps an -L flag is missing?
+
+warning: ort-sys@2.0.0-rc.15: [ort-sys] [WARN] can't do xcframework linking for target 'aarch64-apple-darwin'
+error: could not compile `ort-sys` (lib) due to 1 previous error
