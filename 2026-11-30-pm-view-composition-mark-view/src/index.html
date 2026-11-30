@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prosemirror-view: a composition at the start of a mark view removes the mark view's own DOM</title>
+</head>
+<body>
+  <h1>prosemirror-view: a composition at the start of a mark view removes the mark view's own DOM</h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-11-30-pm-view-composition-mark-view">Source code</a>. prosemirror-view 1.44.0.</p>
+  <p>The <code>annotation</code> mark (<code>inclusive: false</code>) has a mark view. Its <code>dom</code> holds a badge
+  (<code>contenteditable=false</code>) and a separate <code>contentDOM</code>:</p>
+  <pre class="log">&lt;span class="annotation"&gt;&lt;span class="badge" contenteditable="false"&gt;note&lt;/span&gt;&lt;span class="content"&gt;…&lt;/span&gt;&lt;/span&gt;</pre>
+  <ol>
+    <li>Click <b>Put the caret before the annotation</b>.</li>
+    <li>Start a composition with an IME (for example Chinese Pinyin or Japanese) and type a letter. Do not commit yet.</li>
+    <li>The badge is gone while the composition is active. The log shows that <code>protectLocalComposition</code> removed it,
+    and that the view called <code>destroy()</code> on the mark view but kept its <code>dom</code> in the document.</li>
+    <li>Commit the composition. The view creates a new mark view and the badge comes back.</li>
+  </ol>
+  <p>Typing the same letter without an IME keeps the badge.</p>
+  <p>Expected: the composed text is outside the annotation during the composition, as it is after the commit, and the
+  mark view keeps its badge. During the composition, the composed text is inside the <code>contentDOM</code> of the
+  destroyed mark view, so it also gets the annotation style.</p>
+  <p>Tested with WebKit on macOS and Chromium 158. Also reproduces with prosemirror-view 1.42.9.</p>
+  <button id="place-caret">Put the caret before the annotation</button>
+  <div class="editor" id="editor"></div>
+  <h2>Status</h2>
+  <pre class="log" id="status"></pre>
+  <h2>DOM of the paragraph</h2>
+  <pre class="log" id="dom"></pre>
+  <h2>Log</h2>
+  <pre class="log" id="log"></pre>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
