@@ -1,0 +1,13 @@
+{
+  "name": "2026-11-30-pm-view-composition-before-uneditable",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "prosemirror-model": "1.25.13",
+    "prosemirror-schema-basic": "1.2.5",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view": "1.44.0"
+  },
+  "devDependencies": { "vite": "7.3.7" }
+}

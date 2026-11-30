@@ -1,0 +1,10 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 52rem; padding: 0 16px; }
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+button { margin: 0.5rem 0; }
+code { background: #eff1f3; border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.editor .ProseMirror { border: 1px solid #aaa; border-radius: 6px; padding: 0 12px; font-size: 1.1rem; outline: none; }
+.annotation { background: #fff3bf; }
+.badge { background: #e8590c; color: #fff; border-radius: 4px; padding: 0 0.35em; margin-right: 0.25em; font-size: 0.75em; user-select: none; -webkit-user-select: none; }
+.log { background: #f4f4f4; padding: 8px; margin: 0; white-space: pre-wrap; word-break: break-all; font-size: 13px; min-height: 1.2em; }
+.bad { color: #c92a2a; font-weight: bold; }
