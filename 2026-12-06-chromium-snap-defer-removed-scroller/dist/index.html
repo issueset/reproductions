@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromium: removing a snap container during its touch snap animation defers snap after layout for the whole page</title>
+  <script type="module" crossorigin src="./assets/index-pD1Sp2Tt.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/probe-B1VnaeTk.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-5D-l_rzS.css">
+</head>
+<body>
+  <h1>Chromium: removing a snap container during its touch snap animation defers snap after layout for the whole page</h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-06-chromium-snap-defer-removed-scroller">Source code</a>.</p>
+
+  <p id="status" class="status">…</p>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>Use a touch screen, or DevTools device mode (touch emulation).</li>
+    <li>Swipe the box below horizontally with one finger. 50 ms after <code>touchend</code>, while the compositor snap animation runs, the page removes the box, the way an app unmounts a view after a swipe.</li>
+    <li>Watch the status line above. It checks every 250 ms whether turning on <code>scroll-snap-type</code> snaps a scroller at the next layout.</li>
+    <li>Click "Reload the frame". The new same-origin document is affected too.</li>
+  </ol>
+  <p>
+    When the box is removed:
+    <a href="?remove=50">50 ms after <code>touchend</code></a> (default) ·
+    <a href="?remove=1000">1000 ms after <code>touchend</code></a> (control) ·
+    <a href="?remove=never">never</a> (control)
+  </p>
+
+  <div id="slot"></div>
+  <p>
+    <button id="add">Add the box again</button>
+    <button id="reload">Reload the frame</button>
+  </p>
+  <iframe id="frame" src="./frame.html" title="Same-origin frame"></iframe>
+
+  <h2>Expected</h2>
+  <p>The status stays "works": once the compositor gesture is over, snap after layout runs again.</p>
+  <h2>Actual</h2>
+  <p>After a swipe in the default mode, the status turns "DEFERRED" and stays so until the page reloads. Later swipes on a new box do not end it. A reloaded same-origin frame reports "DEFERRED" too. With removal 1000 ms after <code>touchend</code>, or no removal, the status stays "works".</p>
+
+</body>
+</html>

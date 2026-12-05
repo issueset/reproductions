@@ -1,0 +1,1 @@
+import{l as o}from"./probe-B1VnaeTk.js";const t=o();document.querySelector("#status").textContent=`Frame loaded at ${new Date().toLocaleTimeString()}: layout snap ${t?"works":"DEFERRED"}`;document.body.dataset.works=String(t);

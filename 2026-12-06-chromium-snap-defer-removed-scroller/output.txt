@@ -1,0 +1,5 @@
+Chromium 158.0.8127.18
+remove=0        before=true 2s-after-swipe=false after-a-second-swipe=false 7s-later=false reloaded-frame=false
+remove=50       before=true 2s-after-swipe=false after-a-second-swipe=false 7s-later=false reloaded-frame=false
+remove=1000     before=true 2s-after-swipe=true after-a-second-swipe=true 7s-later=true reloaded-frame=true
+remove=never    before=true 2s-after-swipe=true after-a-second-swipe=true 7s-later=true reloaded-frame=true

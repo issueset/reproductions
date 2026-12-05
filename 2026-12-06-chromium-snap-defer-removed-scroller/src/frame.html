@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Same-origin frame</title>
+  <style>body { font: 14px/1.4 system-ui, sans-serif; margin: 8px }</style>
+</head>
+<body>
+  <div id="status">…</div>
+  <script type="module">
+    import { layoutSnapWorks } from './probe.js'
+    const works = layoutSnapWorks()
+    document.querySelector('#status').textContent = `Frame loaded at ${new Date().toLocaleTimeString()}: layout snap ${works ? 'works' : 'DEFERRED'}`
+    document.body.dataset.works = String(works)
+  </script>
+</body>
+</html>
