@@ -1,0 +1,12 @@
+{
+  "name": "playwright-webkit-iframe-leak",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "webkit": "node repro.mjs webkit",
+    "chromium": "node repro.mjs chromium"
+  },
+  "dependencies": {
+    "playwright": "1.65.0"
+  }
+}

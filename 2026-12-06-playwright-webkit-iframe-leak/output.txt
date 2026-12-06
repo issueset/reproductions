@@ -1,0 +1,14 @@
+webkit 27.2
+0 iframes    16 MB
+20 iframes   519 MB
+40 iframes   1007 MB
+60 iframes   1487 MB
+80 iframes   1967 MB
+100 iframes  2449 MB
+chromium 158.0.8127.18
+0 iframes    15 MB
+20 iframes   164 MB
+40 iframes   167 MB
+60 iframes   225 MB
+80 iframes   229 MB
+100 iframes  230 MB
