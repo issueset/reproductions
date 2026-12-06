@@ -4,6 +4,22 @@ With Playwright attached, WebKit never frees an iframe's JS realm after the ifra
 
 Playwright 1.65.0, WebKit 2388 (WebKit `5b391e6d3b14`), macOS 27 arm64. Also seen on GitHub `macos` runners.
 
+## Status
+
+Reported as [microsoft/playwright#44290](https://github.com/microsoft/playwright/issues/44290). Fixed in WebKit by [WebKit/WebKit#82015](https://github.com/WebKit/WebKit/pull/82015) (327661@main), in Playwright WebKit r2401 and later. Playwright 1.65.2 still ships r2388.
+
+`playwright@1.66.0-alpha-2026-12-06` (WebKit r2405) levels off:
+
+```
+webkit 27.2
+0 iframes    16 MB
+20 iframes   103 MB
+40 iframes   226 MB
+60 iframes   414 MB
+80 iframes   414 MB
+100 iframes  413 MB
+```
+
 ## Run
 
 ```sh
