@@ -3,9 +3,10 @@ import { EditorState } from 'prosemirror-state'
 import { EditorView } from 'prosemirror-view'
 
 const paragraphs = [
-  'A short first paragraph.',
-  'A long second paragraph that wraps over several lines. Click one word in it many times in a row and watch the selection. A double click selects the word. A triple click selects the paragraph. The fourth click and the clicks after it are the interesting ones.',
-  'A short last paragraph.',
+  'One click puts the caret here.',
+  'Two clicks select one word.',
+  'Three clicks select this paragraph.',
+  'Four clicks also select this paragraph.',
 ]
 
 const MAX_LOG_LINES = 12

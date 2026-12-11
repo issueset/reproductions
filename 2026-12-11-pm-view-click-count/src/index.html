@@ -15,7 +15,7 @@
   <h1>prosemirror-view 95a8118: the fourth click of a multi-click collapses the selection</h1>
   <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-11-pm-view-click-count">Source code</a></p>
   <p>The second editor uses an unreleased build of prosemirror-view at commit <a href="https://code.haverbeke.berlin/prosemirror/prosemirror-view/commit/95a8118db6ce5cb8d67d095e10648e3225b3dff0">95a8118</a>, which reads the click type from <code>event.detail</code>.</p>
-  <p>Click 4, 5, or 6 times in a row on one word in the long paragraph. Each log shows <code>event.detail</code> of every <code>mousedown</code> and the selection after every <code>mouseup</code>.</p>
+  <p>Click 1, 2, 3, or 4 times in a row on one word. Each log shows <code>event.detail</code> of every <code>mousedown</code> and the selection after every <code>mouseup</code>.</p>
   <ul>
     <li>Native <code>contenteditable</code>: Safari and Chrome on macOS keep the paragraph selected from the third click on.</li>
     <li>prosemirror-view 95a8118: the third click selects the paragraph. The fourth click (<code>detail == 4</code>) puts a caret at the click position.</li>
