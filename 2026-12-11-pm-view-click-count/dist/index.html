@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prosemirror-view 95a8118: the fourth click of a multi-click collapses the selection</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 16px; }
+    .editor, .ProseMirror { border: 1px solid gray; padding: 8px; white-space: pre-wrap; outline: none; }
+    .editor p, .ProseMirror p { margin: 0 0 8px; }
+    pre { min-height: 9em; background: #f6f8fa; padding: 8px; font-size: 13px; white-space: pre-wrap; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-bwUY-_ty.js"></script>
+</head>
+<body>
+  <h1>prosemirror-view 95a8118: the fourth click of a multi-click collapses the selection</h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-11-pm-view-click-count">Source code</a></p>
+  <p>The second editor uses an unreleased build of prosemirror-view at commit <a href="https://code.haverbeke.berlin/prosemirror/prosemirror-view/commit/95a8118db6ce5cb8d67d095e10648e3225b3dff0">95a8118</a>, which reads the click type from <code>event.detail</code>.</p>
+  <p>Click 4, 5, or 6 times in a row on one word in the long paragraph. Each log shows <code>event.detail</code> of every <code>mousedown</code> and the selection after every <code>mouseup</code>.</p>
+  <ul>
+    <li>Native <code>contenteditable</code>: Safari and Chrome on macOS keep the paragraph selected from the third click on.</li>
+    <li>prosemirror-view 95a8118: the third click selects the paragraph. The fourth click (<code>detail == 4</code>) puts a caret at the click position.</li>
+  </ul>
+  <h2>Native <code>contenteditable</code></h2>
+  <div id="editor-native" class="editor" contenteditable="true"></div>
+  <pre id="log-native"></pre>
+  <h2>prosemirror-view 95a8118</h2>
+  <div id="editor-pm"></div>
+  <pre id="log-pm"></pre>
+</body>
+</html>
