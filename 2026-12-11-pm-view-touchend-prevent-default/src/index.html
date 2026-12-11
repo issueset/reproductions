@@ -6,12 +6,18 @@
   <title>prosemirror-view 1.44.1: handleDOMEvents.touchend can no longer call preventDefault</title>
   <style>
     .ProseMirror { border: 1px solid gray; padding: 8px; white-space: pre-wrap; }
+    .ProseMirror img { width: 120px; height: 80px; vertical-align: middle; }
   </style>
 </head>
 <body>
   <h1>prosemirror-view 1.44.1: <code>handleDOMEvents.touchend</code> can no longer call <code>preventDefault</code></h1>
   <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-11-pm-view-touchend-prevent-default">Source code</a></p>
-  <p>Each editor has a <code>handleDOMEvents.touchend</code> handler that calls <code>event.preventDefault()</code>. Tap each editor on a touch screen, or with touch emulation in the browser's developer tools.</p>
+  <p>A <code>handleDOMEvents.touchend</code> handler handles a tap on the image (for example, to open a preview) and calls <code>event.preventDefault()</code>, so the tap does not also focus the editor and open the on-screen keyboard.</p>
+  <p>Tap each image on a touch screen, or with touch emulation in the browser's developer tools.</p>
+  <ul>
+    <li>1.44.0: the handler runs. The editor stays unfocused.</li>
+    <li>1.44.3: the handler runs, then the browser sends <code>mousedown</code> and <code>click</code>. The editor gets focus and the keyboard opens.</li>
+  </ul>
   <h2>1.44.0</h2>
   <div id="editor-1-44-0"></div>
   <pre id="log-1-44-0"></pre>
