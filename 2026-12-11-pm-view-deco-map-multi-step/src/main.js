@@ -1,66 +1,32 @@
-import 'prosemirror-view/style/prosemirror.css'
-import './style.css'
-
 import { schema } from 'prosemirror-schema-basic'
-import { EditorState, Plugin } from 'prosemirror-state'
+import { EditorState } from 'prosemirror-state'
 import { Mapping } from 'prosemirror-transform'
-import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
+import { Decoration, DecorationSet } from 'prosemirror-view'
 
-const paragraph = (text) => schema.node('paragraph', null, schema.text(text))
-
+const p = (text) => schema.node('paragraph', null, schema.text(text))
 const doc = schema.node('doc', null, [
-  paragraph('ab'),
-  schema.node('blockquote', null, [paragraph('cd'), paragraph('ef'), paragraph('x 1')]),
+  p('ab'),
+  schema.node('blockquote', null, [p('cd'), p('ef'), p('x 1')]),
 ])
 
-const mapOnce = (set, tr) => set.map(tr.mapping, tr.doc)
+// An inline decoration on the "1".
+const set = DecorationSet.create(doc, [Decoration.inline(16, 17, {})])
 
-const mapStepwise = (set, tr) => {
-  tr.mapping.maps.forEach((map, index) => {
-    set = set.map(new Mapping([map]), tr.docs[index + 1] ?? tr.doc)
-  })
-  return set
-}
+// Step maps: [6, 6] -> [6, 7] and [4, 10] -> [4, 5].
+const tr = EditorState.create({ doc }).tr.insertText('Q', 6).deleteRange(6, 11)
 
-const views = [
-  { id: 'once', map: mapOnce },
-  { id: 'stepwise', map: mapStepwise },
-].map(({ id, map }) => {
-  const plugin = new Plugin({
-    state: {
-      init: () => DecorationSet.create(doc, [Decoration.inline(16, 17, { class: 'mark' })]),
-      apply: (tr, set) => (tr.docChanged ? map(set, tr) : set),
-    },
-    props: {
-      decorations(state) {
-        return this.getState(state)
-      },
-    },
-  })
-
-  const log = document.getElementById(`${id}-log`)
-  const report = (state, expected) => {
-    const found = plugin.getState(state).find().map((d) => `${d.from}-${d.to}`)
-    log.textContent =
-      `Document size: ${state.doc.content.size}\n` +
-      `Decoration: ${found.join(', ') || 'none'}` +
-      (expected ? `\nExpected: ${expected}` : '')
-  }
-
-  const view = new EditorView(document.getElementById(id), {
-    state: EditorState.create({ doc, plugins: [plugin] }),
-    editable: () => false,
-  })
-  report(view.state)
-  return { view, report }
+let stepwise = set
+tr.mapping.maps.forEach((map, i) => {
+  stepwise = stepwise.map(new Mapping([map]), tr.docs[i + 1] ?? tr.doc)
 })
 
-document.getElementById('apply').addEventListener('click', (event) => {
-  event.currentTarget.disabled = true
-  for (const { view, report } of views) {
-    const tr = view.state.tr.insertText('Q', 6).deleteRange(6, 11)
-    const expected = `${tr.mapping.map(16)}-${tr.mapping.map(17)}`
-    view.dispatch(tr)
-    report(view.state, expected)
-  }
-})
+const show = (s) => s.find().map((d) => `${d.from}-${d.to}`).join()
+
+document.getElementById('log').textContent = [
+  `before: ${doc}`,
+  `after:  ${tr.doc} (size ${tr.doc.content.size})`,
+  ``,
+  `set.map(tr.mapping, tr.doc):   ${show(set.map(tr.mapping, tr.doc))}`,
+  `one step map at a time:        ${show(stepwise)}`,
+  `tr.mapping.map(16) and (17):   ${tr.mapping.map(16)}-${tr.mapping.map(17)}`,
+].join('\n')

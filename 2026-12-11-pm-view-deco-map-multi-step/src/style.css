@@ -1,9 +1,0 @@
-body { font-family: system-ui, sans-serif; margin: 24px; max-width: 960px; line-height: 1.5; }
-h1 { font-size: 20px; }
-h2 { font-size: 16px; }
-.columns { display: flex; gap: 24px; margin-top: 16px; }
-.columns section { flex: 1; min-width: 0; }
-.editor .ProseMirror { border: 1px solid #999; padding: 8px; }
-.editor blockquote { border-left: 3px solid #ccc; margin-left: 0; padding-left: 12px; }
-.mark { background: #ffd54f; outline: 2px solid #f57f17; }
-.log { background: #f4f4f4; padding: 8px; white-space: pre-wrap; }

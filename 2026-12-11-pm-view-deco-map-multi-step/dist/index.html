@@ -4,25 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>prosemirror-view 1.44.3: DecorationSet.map misplaces a decoration when the mapping has two steps</title>
-  <script type="module" crossorigin src="./assets/index-DhfaNJwk.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DVNTUbFd.css">
+  <script type="module" crossorigin src="./assets/index-CuG_K_df.js"></script>
 </head>
 <body>
   <h1>prosemirror-view 1.44.3: <code>DecorationSet.map</code> misplaces a decoration when the mapping has two steps</h1>
   <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-11-pm-view-deco-map-multi-step">Source code</a></p>
-  <p>The document is <code>doc(paragraph("ab"), blockquote(paragraph("cd"), paragraph("ef"), paragraph("x 1")))</code>.
-  An inline decoration marks the <code>1</code> at 16-17.</p>
-  <p>The button dispatches one transaction with two steps: <code>tr.insertText('Q', 6).deleteRange(6, 11)</code>.
-  The first step inserts text into the first paragraph of the blockquote.
-  The second step replaces 4-10 (the opening token of the blockquote and its first paragraph) with a new opening token.</p>
-  <ul>
-    <li>Left: the plugin calls <code>decorations.map(tr.mapping, tr.doc)</code>. The decoration moves to 17-18, which is outside the document (size 15), and the mark disappears.</li>
-    <li>Right: the plugin maps the set through one step at a time. The decoration moves to 12-13, the same as <code>tr.mapping.map(16)</code> and <code>tr.mapping.map(17)</code>.</li>
-  </ul>
-  <button id="apply">Dispatch the transaction</button>
-  <div class="columns">
-    <section><h2>map(tr.mapping, tr.doc)</h2><div class="editor" id="once"></div><pre class="log" id="once-log"></pre></section>
-    <section><h2>One step at a time</h2><div class="editor" id="stepwise"></div><pre class="log" id="stepwise-log"></pre></section>
-  </div>
+  <p>The first step changes text inside the blockquote. The second step replaces the opening token of the blockquote and its first paragraph.</p>
+  <pre id="log"></pre>
 </body>
 </html>
