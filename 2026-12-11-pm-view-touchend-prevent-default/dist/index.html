@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prosemirror-view 1.44.1: handleDOMEvents.touchend can no longer call preventDefault</title>
+  <style>
+    .ProseMirror { border: 1px solid gray; padding: 8px; white-space: pre-wrap; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-D3ci3V6m.js"></script>
+</head>
+<body>
+  <h1>prosemirror-view 1.44.1: <code>handleDOMEvents.touchend</code> can no longer call <code>preventDefault</code></h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-11-pm-view-touchend-prevent-default">Source code</a></p>
+  <p>Each editor has a <code>handleDOMEvents.touchend</code> handler that calls <code>event.preventDefault()</code>. Tap each editor on a touch screen, or with touch emulation in the browser's developer tools.</p>
+  <h2>1.44.0</h2>
+  <div id="editor-1-44-0"></div>
+  <pre id="log-1-44-0"></pre>
+  <h2>1.44.3</h2>
+  <div id="editor-1-44-3"></div>
+  <pre id="log-1-44-3"></pre>
+</body>
+</html>

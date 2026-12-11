@@ -1,0 +1,14 @@
+{
+  "name": "2026-12-11-pm-view-touchend-prevent-default",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "prosemirror-model": "1.25.13",
+    "prosemirror-schema-basic": "1.2.5",
+    "prosemirror-state": "1.4.4",
+    "pv-1-44-0": "npm:prosemirror-view@1.44.0",
+    "pv-1-44-3": "npm:prosemirror-view@1.44.3"
+  },
+  "devDependencies": { "vite": "7.3.7" }
+}
