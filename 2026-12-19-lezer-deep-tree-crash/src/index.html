@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@lezer/common: Tree.iterate throws on trees deeper than 2,500 levels with ContextTracker</title>
+  <style>
+    body {
+      font: 15px/1.5 system-ui, sans-serif;
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 16px;
+      color: #1f2328;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    button {
+      font: inherit;
+      padding: 6px 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      background: #f6f8fa;
+      cursor: pointer;
+    }
+    button:hover { background: #eaeef2; }
+    #status {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+    #status.error {
+      background: #ffebe9;
+      border-color: #ff8182;
+      color: #82071e;
+    }
+    #editor {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .cm-editor { height: 360px; }
+  </style>
+</head>
+<body>
+  <h1><code>@lezer/common</code>: <code>Tree.iterate</code> throws on trees deeper than 2,500 levels</h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-19-lezer-deep-tree-crash">Source code</a></p>
+  <p>
+    When a grammar uses a strict <code>ContextTracker</code> and the tree exceeds <code>buildTree</code>'s depth cutoff (2,500),
+    <code>takeFlatNode</code> copies negative-size context records (<code>size = -3</code>) into the flat buffer as leaf nodes.
+    The context hash becomes an out-of-range node type id, causing CodeMirror's syntax highlighter (<code>highlightTree</code> / <code>Tree.iterate</code>) to throw
+    <code>TypeError: Cannot read properties of undefined</code> (<code>reading 'isTop'</code> / <code>reading 'isAnonymous'</code>).
+  </p>
+  <div class="controls">
+    <button id="paste-deep">Paste 3,000 nested blocks (triggers crash)</button>
+    <button id="reset">Reset to 3 nested blocks</button>
+  </div>
+  <div id="status">Ready.</div>
+  <div id="editor"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

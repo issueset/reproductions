@@ -1,0 +1,23 @@
+{
+  "name": "2026-12-19-lezer-deep-tree-crash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "lezer-generator src/block.grammar -o src/parser.gen.js",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "@lezer/common": "^1.2.3",
+    "@lezer/highlight": "^1.2.1",
+    "@lezer/lr": "^1.4.2",
+    "codemirror": "^6.0.2"
+  },
+  "devDependencies": {
+    "@lezer/generator": "^1.7.0",
+    "vite": "7.3.7"
+  }
+}

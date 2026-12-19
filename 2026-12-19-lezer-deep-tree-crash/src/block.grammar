@@ -1,0 +1,16 @@
+@top Program { expr }
+
+@context trackDepth from "./context.js"
+
+expr { Block | Number }
+
+Block { Begin expr End }
+
+@skip { space }
+
+@tokens {
+  space { @whitespace+ }
+  Begin { "begin" }
+  End { "end" }
+  Number { @digit+ }
+}
