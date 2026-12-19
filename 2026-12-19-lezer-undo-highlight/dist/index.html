@@ -3,64 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@lezer/cpp: syntax highlighting stays broken after typing "(" and undoing</title>
+  <title>@lezer/cpp: syntax highlighting stays broken after typing and deleting "("</title>
   <style>
-    body {
-      font: 15px/1.5 system-ui, sans-serif;
-      max-width: 900px;
-      margin: 1.5rem auto;
-      padding: 0 16px;
-      color: #1f2328;
-    }
-    h1 { font-size: 1.25rem; margin-bottom: 0.4rem; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
-    button {
-      font: inherit;
-      padding: 6px 12px;
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-      background: #f6f8fa;
-      cursor: pointer;
-    }
-    button:hover { background: #eaeef2; }
-    #status {
-      padding: 10px 12px;
-      border-radius: 6px;
-      background: #f6f8fa;
-      border: 1px solid #d0d7de;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      white-space: pre-wrap;
-      margin-bottom: 12px;
-    }
-    #status.broken {
-      background: #ffebe9;
-      border-color: #ff8182;
-      color: #82071e;
-    }
-    #editor {
-      border: 1px solid #d0d7de;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .cm-editor { height: 420px; }
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 16px; }
+    .cm-editor { border: 1px solid gray; height: 800px; font-size: 13px; }
   </style>
-  <script type="module" crossorigin src="./assets/index-DHoczaos.js"></script>
+  <script type="module" crossorigin src="./assets/index-BaApIJ7s.js"></script>
 </head>
 <body>
-  <h1><code>@lezer/cpp</code>: syntax highlighting stays broken after typing <code>(</code> and undoing</h1>
+  <h1><code>@lezer/cpp</code>: syntax highlighting stays broken after typing and deleting <code>(</code></h1>
   <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-19-lezer-undo-highlight">Source code</a></p>
-  <p>
-    <strong>Manual steps:</strong> On line 1, insert <code>(</code> between <code>v</code> and <code>oid</code>
-    (offset 1), wait a moment for the parser to run, then delete <code>(</code> (or press Undo).
-    Scroll down around line 200: <code>rpc_init</code> stays unhighlighted and the syntax tree keeps hundreds of error nodes.
-  </p>
-  <div class="controls">
-    <button id="run-repro">Insert "(" at offset 1, then undo</button>
-    <button id="scroll-broken">Scroll to first broken line</button>
-    <button id="reset">Reset editor (fresh parse)</button>
-  </div>
-  <div id="status">Loading...</div>
+  <ol>
+    <li>On line 1, type <code>(</code> between <code>v</code> and <code>oid</code>.</li>
+    <li>Press <kbd>Backspace</kbd> to delete the <code>(</code> you just typed.</li>
+  </ol>
+  <p>The text is the same as before, but the highlighting is wrong from around line 34.</p>
   <div id="editor"></div>
 </body>
 </html>
