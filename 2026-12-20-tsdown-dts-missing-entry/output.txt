@@ -1,0 +1,17 @@
+$ pnpm build
+ℹ tsdown v0.23.11 powered by rolldown v1.5.1
+ℹ config file: tsdown.config.ts 
+ℹ entry: src/index.ts, src/a.ts
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ Cleaning 3 files
+ℹ dist/index.mjs    0.07 kB │ gzip: 0.09 kB
+ℹ dist/a.mjs        0.04 kB │ gzip: 0.06 kB
+ℹ dist/index.d.mts  0.05 kB │ gzip: 0.07 kB
+ℹ 3 files, total: 0.16 kB
+✔ Build complete in 2029ms
+
+$ ls dist
+a.mjs
+index.d.mts
+index.mjs
