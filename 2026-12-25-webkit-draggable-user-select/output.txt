@@ -1,0 +1,72 @@
+## playwright 1.30.0 (WebKit build 1767)
+
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Safari/605.1.15
+┌─────────┬─────────────────────┬──────────────┬─────────────────────┬─────────────────────┐
+│ (index) │ id                  │ el.draggable │ -webkit-user-select │ caretRangeFromPoint │
+├─────────┼─────────────────────┼──────────────┼─────────────────────┼─────────────────────┤
+│ 0       │ 'plain'             │ false        │ 'text'              │ 'inside #text@5'    │
+│ 1       │ 'draggable'         │ true         │ 'none'              │ 'OUTSIDE #text@0'   │
+│ 2       │ 'link'              │ true         │ 'text'              │ 'inside #text@5'    │
+│ 3       │ 'link-in-draggable' │ true         │ 'none'              │ 'inside #text@5'    │
+└─────────┴─────────────────────┴──────────────┴─────────────────────┴─────────────────────┘
+
+## playwright 1.33.0 (WebKit build 1837)
+
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Safari/605.1.15
+┌─────────┬─────────────────────┬──────────────┬─────────────────────┬─────────────────────┐
+│ (index) │ id                  │ el.draggable │ -webkit-user-select │ caretRangeFromPoint │
+├─────────┼─────────────────────┼──────────────┼─────────────────────┼─────────────────────┤
+│ 0       │ 'plain'             │ false        │ 'text'              │ 'inside #text@5'    │
+│ 1       │ 'draggable'         │ true         │ 'none'              │ 'OUTSIDE #text@0'   │
+│ 2       │ 'link'              │ true         │ 'text'              │ 'inside #text@5'    │
+│ 3       │ 'link-in-draggable' │ true         │ 'none'              │ 'inside #text@5'    │
+└─────────┴─────────────────────┴──────────────┴─────────────────────┴─────────────────────┘
+
+## playwright 1.34.0 (WebKit build 1848)
+
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Safari/605.1.15
+┌─────────┬─────────────────────┬──────────────┬─────────────────────┬─────────────────────┐
+│ (index) │ id                  │ el.draggable │ -webkit-user-select │ caretRangeFromPoint │
+├─────────┼─────────────────────┼──────────────┼─────────────────────┼─────────────────────┤
+│ 0       │ 'plain'             │ false        │ 'text'              │ 'inside #text@5'    │
+│ 1       │ 'draggable'         │ true         │ 'none'              │ 'OUTSIDE #text@0'   │
+│ 2       │ 'link'              │ true         │ 'text'              │ 'inside #text@5'    │
+│ 3       │ 'link-in-draggable' │ true         │ 'none'              │ 'inside #text@5'    │
+└─────────┴─────────────────────┴──────────────┴─────────────────────┴─────────────────────┘
+
+## playwright 1.35.0 (WebKit build 1860)
+
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Safari/605.1.15
+┌─────────┬─────────────────────┬──────────────┬─────────────────────┬─────────────────────┐
+│ (index) │ id                  │ el.draggable │ -webkit-user-select │ caretRangeFromPoint │
+├─────────┼─────────────────────┼──────────────┼─────────────────────┼─────────────────────┤
+│ 0       │ 'plain'             │ false        │ 'text'              │ 'inside #text@5'    │
+│ 1       │ 'draggable'         │ true         │ 'text'              │ 'inside #text@5'    │
+│ 2       │ 'link'              │ true         │ 'text'              │ 'inside #text@5'    │
+│ 3       │ 'link-in-draggable' │ true         │ 'text'              │ 'inside #text@5'    │
+└─────────┴─────────────────────┴──────────────┴─────────────────────┴─────────────────────┘
+
+## playwright 1.40.0 (WebKit build 1944)
+
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15
+┌─────────┬─────────────────────┬──────────────┬─────────────────────┬─────────────────────┐
+│ (index) │ id                  │ el.draggable │ -webkit-user-select │ caretRangeFromPoint │
+├─────────┼─────────────────────┼──────────────┼─────────────────────┼─────────────────────┤
+│ 0       │ 'plain'             │ false        │ 'text'              │ 'inside #text@5'    │
+│ 1       │ 'draggable'         │ true         │ 'text'              │ 'inside #text@5'    │
+│ 2       │ 'link'              │ true         │ 'text'              │ 'inside #text@5'    │
+│ 3       │ 'link-in-draggable' │ true         │ 'text'              │ 'inside #text@5'    │
+└─────────┴─────────────────────┴──────────────┴─────────────────────┴─────────────────────┘
+
+## playwright 1.60.0 (WebKit build 2287)
+
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15
+┌─────────┬─────────────────────┬──────────────┬─────────────────────┬─────────────────────┐
+│ (index) │ id                  │ el.draggable │ -webkit-user-select │ caretRangeFromPoint │
+├─────────┼─────────────────────┼──────────────┼─────────────────────┼─────────────────────┤
+│ 0       │ 'plain'             │ false        │ 'text'              │ 'inside #text@5'    │
+│ 1       │ 'draggable'         │ true         │ 'text'              │ 'inside #text@5'    │
+│ 2       │ 'link'              │ true         │ 'text'              │ 'inside #text@5'    │
+│ 3       │ 'link-in-draggable' │ true         │ 'text'              │ 'inside #text@5'    │
+└─────────┴─────────────────────┴──────────────┴─────────────────────┴─────────────────────┘
+

@@ -1,0 +1,6 @@
+WebKit-7616.1.17: fixed
+WebKit-7616.1.4: user-select: none
+WebKit-7616.1.12: user-select: none
+WebKit-7616.1.14: user-select: none
+Last tag with the bug: WebKit-7616.1.14
+First fixed tag: WebKit-7616.1.17
