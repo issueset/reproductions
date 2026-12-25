@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>prosemirror-view 1.45.0: in Safari, a click on a link inside a "display: contents" element puts the cursor outside the link</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 16px; }
+    .ProseMirror { border: 1px solid gray; padding: 0 12px; font-size: 24px; white-space: pre-wrap; outline: none; }
+    .wrapper { display: contents; }
+    pre { background: #f6f8fa; padding: 8px; font-size: 13px; min-height: 3em; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DoWJvjT_.js"></script>
+</head>
+<body>
+  <h1>prosemirror-view 1.45.0: in Safari, a click on a link inside a <code>display: contents</code> element puts the cursor outside the link</h1>
+  <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-25-pm-view-safari-link-click">Source code</a></p>
+  <p>Open this page in Safari. In each editor, click in the middle of the word <code>docs</code>. The log shows the cursor as <code>|</code>.</p>
+  <ul>
+    <li>First paragraph: <code>&lt;a href&gt;docs&lt;/a&gt;</code></li>
+    <li>Second paragraph: <code>&lt;span style="display: contents"&gt;&lt;a href&gt;docs&lt;/a&gt;&lt;/span&gt;</code></li>
+  </ul>
+  <p>Expected: the cursor is inside <code>docs</code>. In the second paragraph, prosemirror-view 1.45.0 puts it outside the link.</p>
+  <h2>prosemirror-view 1.44.4</h2>
+  <div id="editor-old"></div>
+  <pre id="log-old"></pre>
+  <h2>prosemirror-view 1.45.0</h2>
+  <div id="editor-new"></div>
+  <pre id="log-new"></pre>
+</body>
+</html>

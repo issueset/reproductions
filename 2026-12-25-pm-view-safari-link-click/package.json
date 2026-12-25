@@ -1,0 +1,14 @@
+{
+  "name": "2026-12-25-pm-view-safari-link-click",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "prosemirror-model": "1.26.0",
+    "prosemirror-schema-basic": "1.2.5",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view-new": "npm:prosemirror-view@1.45.0",
+    "prosemirror-view-old": "npm:prosemirror-view@1.44.4"
+  },
+  "devDependencies": { "vite": "7.3.7" }
+}
