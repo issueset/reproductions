@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wordgard: posAtDOM throws in the docUpdate method of a plugin</title>
+  <script type="module" crossorigin src="./assets/index-CoPgEwf5.js"></script>
+</head>
+<body>
+  <h1>wordgard: posAtDOM throws in the docUpdate method of a plugin</h1>
+  <div id="editor"></div>
+  <h2>Expected</h2>
+  <p>7 (the start of the second paragraph) both times.</p>
+  <h2>Actual</h2>
+  <pre id="actual"></pre>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. All browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-pos-at-dom-doc-update">Source code</a></p>
+  <p>Cause: <code>Wordgard.runUpdate</code> in <code>src/editor/editor.ts</code> resets <code>domMapping</code> (<code>inputState.update</code>) before <code>viewState.flush</code> clears <code>pending</code>. In <code>docUpdate</code>, the <code>domMapping</code> getter in <code>src/editor/input.ts</code> thus applies the pending changes again.</p>
+</body>
+</html>

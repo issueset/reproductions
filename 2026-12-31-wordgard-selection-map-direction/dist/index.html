@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wordgard: Mapping a backward text selection makes it forward</title>
+  <script type="module" crossorigin src="./assets/index-Cubz49Rs.js"></script>
+</head>
+<body>
+  <h1>wordgard: Mapping a backward text selection makes it forward</h1>
+  <h2>Expected</h2>
+  <p>After an empty transaction: <code>anchor 4, head 2</code></p>
+  <h2>Actual</h2>
+  <pre id="actual"></pre>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. All browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-selection-map-direction">Source code</a></p>
+  <p>Cause: <code>GardSelection.Text.map</code> in <code>src/state/selection.ts</code> passes <code>from, to</code> to <code>createInner</code> as <code>anchor, head</code>.</p>
+</body>
+</html>
