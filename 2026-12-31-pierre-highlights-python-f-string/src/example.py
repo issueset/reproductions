@@ -1,5 +1,2 @@
-name = "Ada"
-scores = [90, 85]
-
-print(len(scores))
-print(f"{name} has {len(scores)} scores, average {sum(scores) / 2:.1f}")
+print(len([1, 2]))
+print(f"{len([1, 2])} items")
