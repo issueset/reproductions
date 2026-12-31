@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wordgard: RangeSet.map adds a replacement once per layer</title>
+  <title>wordgard: RangeSet.map adds a replacement twice when the set has two layers</title>
   <script type="module" crossorigin src="./assets/index-Dl3n0ixC.js"></script>
 </head>
 <body>
-  <h1>wordgard: RangeSet.map adds a replacement once per layer</h1>
+  <h1>wordgard: RangeSet.map adds a replacement twice when the set has two layers</h1>
   <h2>Expected</h2>
   <p><code>a@0-4 b@1-3 new@6-8</code></p>
   <h2>Actual</h2>
   <pre id="actual"></pre>
-  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. All browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-rangeset-map-add">Source code</a></p>
-  <p>Cause: <code>RangeSet.mapInner</code> in <code>src/set/range.ts</code> calls <code>build.add(repl.add)</code>, and it runs once for each layer (<code>this.next</code>). <code>modify({replace})</code> uses the same code.</p>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium, WebKit, and Firefox. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-rangeset-map-add">Source code</a></p>
+  <p>Cause: <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/set/range.ts#L151-L195"><code>RangeSet.mapInner</code></a> runs <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/set/range.ts#L186"><code>build.add(repl.add)</code></a> for <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/set/range.ts#L194">each layer</a>. When only the first layer runs it, the result is as expected.</p>
 </body>
 </html>

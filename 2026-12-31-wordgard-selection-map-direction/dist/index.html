@@ -12,7 +12,7 @@
   <p>After an empty transaction: <code>anchor 4, head 2</code></p>
   <h2>Actual</h2>
   <pre id="actual"></pre>
-  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. All browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-selection-map-direction">Source code</a></p>
-  <p>Cause: <code>GardSelection.Text.map</code> in <code>src/state/selection.ts</code> passes <code>from, to</code> to <code>createInner</code> as <code>anchor, head</code>.</p>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium, WebKit, and Firefox. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-selection-map-direction">Source code</a></p>
+  <p>Cause: <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/state/selection.ts#L270-L279"><code>GardSelection.Text.map</code></a> <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/state/selection.ts#L278">passes <code>from, to</code></a> to <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/state/selection.ts#L251-L254"><code>createInner</code></a> as <code>anchor, head</code>. When it passes them in the original direction, the result is as expected.</p>
 </body>
 </html>

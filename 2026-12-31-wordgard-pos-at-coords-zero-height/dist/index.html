@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wordgard: posAtCoords is wrong or throws next to text with font-size: 0</title>
+  <title>wordgard: posAtCoords is wrong or throws in a paragraph with font-size: 0 text</title>
   <style>.small { font-size: 0 }</style>
   <script type="module" crossorigin src="./assets/index-FDffN297.js"></script>
 </head>
 <body>
-  <h1>wordgard: posAtCoords is wrong or throws next to text with font-size: 0</h1>
+  <h1>wordgard: posAtCoords is wrong or throws in a paragraph with font-size: 0 text</h1>
   <div id="editor"></div>
   <h2>Expected</h2>
   <p>At the right edge of <code>**bold</code>: 7. In the paragraph that has only <code>**</code>: a position from 9 to 11.</p>
   <h2>Actual</h2>
   <pre id="actual"></pre>
-  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. All browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-pos-at-coords-zero-height">Source code</a></p>
-  <p>Cause: <code>rowScan</code> in <code>src/editor/tile.ts</code> can return null when a rectangle in the row has no height. <code>posAtCoordsInner</code> in <code>CompositeTile</code> then uses the start of the block, and in <code>TextTile</code> it does not check for null.</p>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium, WebKit, and Firefox. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-pos-at-coords-zero-height">Source code</a></p>
+  <p>Cause: for <code>**bold</code>, a <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/tile.ts#L315-L316">recursive <code>rowScan</code> call</a> returns null, and the caller returns this null instead of the closest rectangle that it found. For <code>**</code>, <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/tile.ts#L705-L719"><code>TextTile.posAtCoordsInner</code></a> does not check for a null result. With both changed, the results are as expected.</p>
 </body>
 </html>

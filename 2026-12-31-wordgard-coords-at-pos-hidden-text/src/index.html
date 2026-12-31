@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wordgard: coordsAtPos returns an empty rectangle next to hidden text</title>
+  <title>wordgard: coordsAtPos returns an empty rectangle before display: none text</title>
   <style>.hidden { display: none }</style>
 </head>
 <body>
-  <h1>wordgard: coordsAtPos returns an empty rectangle next to hidden text</h1>
+  <h1>wordgard: coordsAtPos returns an empty rectangle before display: none text</h1>
   <div id="editor"></div>
   <h2>Expected</h2>
-  <p>Both sides of position 9 (between <code>two</code> and the hidden <code>**</code>) give the coordinates of the end of <code>two</code>. <code>moveVertically</code> returns a position in the first paragraph.</p>
+  <p><a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/editor.ts#L481-L484"><code>coordsAtPos(9, 1)</code></a> uses the visible text before position 9 (the <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/editor.ts#L476-L480">documentation</a> says that it uses "another strategy to get reasonable coordinates"). <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/editor.ts#L428-L431"><code>moveVertically</code></a> returns a position in the first paragraph (1 to 4).</p>
   <h2>Actual</h2>
   <pre id="actual"></pre>
-  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. All browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-coords-at-pos-hidden-text">Source code</a></p>
-  <p>Cause: <code>coordsAtPos</code> in <code>src/editor/coords.ts</code> returns the rectangle of a <code>TextTile</code> and does not check that the text has a box.</p>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium, WebKit, and Firefox. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-coords-at-pos-hidden-text">Source code</a></p>
+  <p>Cause: the <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/coords.ts#L11-L79"><code>coordsAtPos</code></a> function uses the rectangle of a <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/coords.ts#L28-L35"><code>TextTile</code></a> also when the text has no client rectangles. When it then tries the other side, the results are as expected.</p>
   <script type="module" src="./main.js"></script>
 </body>
 </html>

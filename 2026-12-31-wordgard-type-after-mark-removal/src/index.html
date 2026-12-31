@@ -17,8 +17,8 @@
   <p><code>aa bb cc ddx</code></p>
   <h2>Actual</h2>
   <pre id="actual"></pre>
-  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium only. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-type-after-mark-removal">Source code</a></p>
-  <p>Cause: <code>setDOMSelection</code> in <code>src/editor/selection.ts</code> returns early because <code>getSelection()</code> already reports an equivalent position. If the same selection is set again before typing, the text goes to the right place. Hypothesis: Chromium keeps an old internal insertion point.</p>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium only. The result is as expected in WebKit and Firefox. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-type-after-mark-removal">Source code</a></p>
+  <p>Cause: <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/selection.ts#L7-L29"><code>setDOMSelection</code></a> <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/selection.ts#L13-L16">returns early</a> when the DOM selection is at an equivalent position. Without this early return, the result is as expected.</p>
   <script type="module" src="./main.js"></script>
 </body>
 </html>

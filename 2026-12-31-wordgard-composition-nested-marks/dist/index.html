@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wordgard: A composition in nested marks corrupts the text</title>
+  <title>wordgard: A composition at the end of nested marks corrupts the text</title>
   <script type="module" crossorigin src="./assets/index-BArsLLCR.js"></script>
 </head>
 <body>
-  <h1>wordgard: A composition in nested marks corrupts the text</h1>
+  <h1>wordgard: A composition at the end of nested marks corrupts the text</h1>
   <div id="editor"></div>
   <h2>Steps</h2>
   <ol>
     <li>Click at the end of the text.</li>
-    <li>With a Pinyin IME, type <code>ni</code> and select <code>你</code>.</li>
+    <li>Compose <code>n</code>, then <code>ni</code>, then commit <code>你</code>.</li>
   </ol>
   <h2>Expected</h2>
   <p><code>aabb你</code></p>
   <h2>Actual</h2>
   <pre id="actual"></pre>
-  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Chromium. Not tested in other browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-composition-nested-marks">Source code</a></p>
-  <p>Cause: <code>ContentUpdate.composition</code> in <code>src/editor/tile.ts</code> ignores the tile that <code>enterSpanning</code> returns, so the composed text node moves out of the <code>em</code> element during the composition.</p>
+  <p>wordgard 0.8.0 and <code>main</code> at 90ae35d. Run in Chromium with the DevTools Protocol (<code>Input.imeSetComposition</code>, <code>Input.insertText</code>). Not run in other browsers. <a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-wordgard-composition-nested-marks">Source code</a></p>
+  <p>Cause: <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/tile.ts#L1030-L1068"><code>ContentUpdate.composition</code></a> <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/tile.ts#L1052">ignores the tile</a> that <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/tile.ts#L1352-L1373"><code>enterSpanning</code></a> returns. When it assigns that tile to <a href="https://code.haverbeke.berlin/wordgard/wordgard/src/commit/90ae35dafe26a628eafdf9b541096b2b0a607c59/src/editor/tile.ts#L873"><code>this.new</code></a>, the result is as expected.</p>
 </body>
 </html>
