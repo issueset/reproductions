@@ -1,0 +1,11 @@
+{
+  "name": "2026-12-31-pierre-highlights-ts-for-const-type",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "@pierre/highlights": "0.7.0",
+    "shiki": "4.8.3"
+  },
+  "devDependencies": { "vite": "7.3.7" }
+}
