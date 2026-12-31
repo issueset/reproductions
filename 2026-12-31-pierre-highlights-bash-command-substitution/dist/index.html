@@ -6,17 +6,35 @@
   <title>@pierre/highlights: "$(...)" in Bash has one color</title>
   <style>
     body { font: 16px/1.5 system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 16px; }
-    pre { padding: 12px; font-size: 15px; overflow-x: auto; }
+    .editor { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 12px; overflow-x: auto; }
+    .editor, .editor * { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    .editor pre { margin: 0; }
+    .line-numbers { opacity: 0.5; text-align: right; user-select: none; }
+    .code { position: relative; min-width: max-content; }
+    textarea { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; outline: none; resize: none; overflow: hidden; white-space: pre; background: none; color: transparent; caret-color: var(--caret); }
   </style>
-  <script type="module" crossorigin src="./assets/index-QseWdGFz.js"></script>
+  <script type="module" crossorigin src="./assets/index-C7tMEW3B.js"></script>
 </head>
 <body>
   <h1>@pierre/highlights: "$(...)" in Bash has one color</h1>
   <p><a href="https://github.com/issueset/reproductions/tree/master/2026-12-31-pierre-highlights-bash-command-substitution">Source code</a></p>
-  <p>Both blocks show the same Bash file with the Solarized Dark theme that each library ships. Compare the command on line 1 with the same command in double quotes on line 2.</p>
+  <p>Compare the command on line 1 with the same command in double quotes on line 2.</p>
+  <p><label>Theme: <select id="theme"></select></label></p>
   <h2>@pierre/highlights 0.7.0</h2>
-  <div id="pierre"></div>
+  <div class="editor" id="pierre">
+    <pre class="line-numbers"></pre>
+    <div class="code">
+      <div class="output"></div>
+      <textarea aria-label="@pierre/highlights" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+  </div>
   <h2>shiki 4.8.3</h2>
-  <div id="shiki"></div>
+  <div class="editor" id="shiki">
+    <pre class="line-numbers"></pre>
+    <div class="code">
+      <div class="output"></div>
+      <textarea aria-label="shiki" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+  </div>
 </body>
 </html>
